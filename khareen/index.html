@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You Khareen Erme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <div id="loaderHearts"></div>
+    <h1 class="loader-name glow-text">Khareen Erme</h1>
+    <p class="glow-text">Loading all my love for you...</p>
+    <div id="progressContainer">
+        <span id="progressText">0%</span>
+    </div>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+    <source src="Loveli Lori & OVG! - Love For You (Official Audio).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Main content -->
+<div id="mainContent" class="hidden">
+
+    <canvas id="sparkleCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+    <canvas id="mouseTrailCanvas"></canvas>
+
+    <div id="floatingHearts"></div>
+
+    <div class="container">
+        <h1 class="glow-text big-text">I Love You</h1>
+        <h2 class="glow-text big-text">Khareen Erme</h2>
+
+        <div class="button-container">
+            <button id="loveButton">💖 Click My Heart 💖</button>
+        </div>
+
+        <div id="proposal" class="hidden">
+            <div class="type-line glow-text shimmer" data-text="💕 Khareen Erme 💕"></div>
+            <div class="type-line glow-text shimmer" data-text="I love you so much forever."></div>
+            <div class="type-line glow-text shimmer" data-text="You're the best girlfriend and soon to be my wife. 💍❤️"></div>
+            <div class="type-line glow-text shimmer" data-text="Every day with you is a blessing, I can't wait for our forever together."></div>
+            <div class="type-line glow-text shimmer" data-text="Dili ko ganahan ma wala ka I love you more than words can say."></div>
+            <div class="type-line glow-text shimmer" data-text="Every moment with you feels like a dream I never want to wake up from."></div>
+            <div class="type-line glow-text shimmer" data-text="You are my happiness, my peace, my forever."></div>
+            <div class="type-line glow-text shimmer" data-text="My heart beats only for you, my love grows stronger every day."></div>
+        </div>
+
+        <div class="gallery hidden">
+            <div class="photo"><img src="ourphotos/photo1.jpg"><span class="heart-hover">❤️</span></div>
+            <div class="photo"><img src="ourphotos/photo2.jpg"><span class="heart-hover">💖</span></div>
+            <div class="photo"><img src="ourphotos/photo3.jpg"><span class="heart-hover">💕</span></div>
+            <div class="photo"><img src="ourphotos/photo4.jpg"><span class="heart-hover">💘</span></div>
+            <div class="photo"><img src="ourphotos/photo5.jpg"><span class="heart-hover">💞</span></div>
+        </div>
+
+        <div id="danceGifContainer" class="hidden">
+            <img src="animedance/animedance1.gif" class="danceGif">
+            <img src="animedance/animedance2.gif" class="danceGif">
+            <img src="animedance/animedance3.gif" class="danceGif">
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

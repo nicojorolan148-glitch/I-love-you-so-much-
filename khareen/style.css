@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 30s ease infinite;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hidden { display: none !important; }
+
+.glow-text { 
+    color: #fff; 
+    text-shadow: 0 0 8px #ff6ec7,0 0 16px #ff85d4,0 0 24px #ffb3ee,0 0 32px #ff85d4; 
+}
+.big-text { font-size: 3rem; text-align: center; }
+
+#loader {
+    position: fixed; width: 100%; height: 100%; background: #111;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 9999; text-align: center;
+}
+#loader.fade-out { opacity: 0; transition: opacity 1s ease; }
+
+.loader-name { font-family: 'Great Vibes', cursive; font-size: 3rem; text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff85d4, 0 0 60px #ffb3ee, 0 0 32px #ff85d4; }
+
+#progressContainer { margin-top:20px; }
+#progressText { font-size:2rem; color:#fff; text-shadow: 0 0 8px #ff6ec7,0 0 16px #ff85d4,0 0 24px #ffb3ee,0 0 32px #ff85d4; }
+
+/* Floating hearts */
+.floating-heart {
+    position: absolute;
+    animation-name: floatUp, pulse, rotateHeart;
+    animation-timing-function: linear, ease-in-out, linear;
+    animation-iteration-count: infinite;
+    text-shadow: 0 0 8px #ff4d6d,0 0 12px #ff758c,0 0 16px #ff85d4;
+}
+@keyframes floatUp {0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(-50px) rotate(360deg);} }
+@keyframes pulse {0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:0.8} }
+@keyframes rotateHeart {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+
+/* Gallery photos */
+.gallery { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-top:30px; }
+.photo { position: relative; overflow:hidden; border-radius:15px; transition: transform 1s, box-shadow 1s; }
+.photo img { width: 250px; height: 250px; object-fit: cover; border-radius: 15px; box-shadow: 0 0 30px rgba(255, 0, 150, 0.5); animation: floatPhoto 6s ease-in-out infinite, glowPhoto 2s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes floatPhoto { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+@keyframes glowPhoto { 0% { box-shadow: 0 0 30px rgba(255,0,150,0.5); } 100% { box-shadow: 0 0 60px rgba(255,0,150,0.8); } }
+.photo:hover img { transform: scale(1.1); }
+
+/* Button styling */
+.button-container { text-align: center; margin-top:30px; }
+#loveButton {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(45deg,#ff4d6d,#ff85d4,#ffb3ee);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff85d4, 0 0 40px #ffb3ee, 0 0 60px #ff4d6d;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px #fff;
+}
+#loveButton:hover { transform: scale(1.1); }
+
+/* Proposal text */
+.type-line { font-size: 2rem; opacity:0; display:block; text-align:center; margin:10px 0; transition:opacity 1s ease-in; }
+.type-line.show { opacity:1; }
+.shimmer { background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffb3ee, #ff85d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: shimmerAnim 3s linear infinite; }
+@keyframes shimmerAnim {0%{background-position:0% 50%;}100%{background-position:200% 50%;} }
+
+/* GIF container - floating bottom-right */
+#danceGifContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    pointer-events: none;
+}
+.danceGif {
+    width: 120px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #fff;
+    transition: transform 0.1s ease;
+}
+
+/* Canvas full screen */
+#sparkleCanvas, #confettiCanvas, #mouseTrailCanvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:10000; }
